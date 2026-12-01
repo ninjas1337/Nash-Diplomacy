@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nash Diplomacy: two rooms, one wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear, a little urgent; a thought experiment people can feel.
+   IDEA: a thermal camera image of an architect's floor plan in winter.
+   PICTURE: two rooms seen from above, colored by temperature, heaters glowing, heat crossing the wall.
+   COLOUR and TYPE: night blue ground, ice blue for cold, coral for heat; Archivo titles, Inter text.
+   LAYOUT: modest title, the plan large at the top, controls under it, results table, short notes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b1020);--panel:light-dark(#ffffff,#121a30);--ink:light-dark(#121726,#e8ecf6);
+--mut:light-dark(#5a6378,#9aa4bd);--line:light-dark(#d9deea,#25304d);--cold:#3b6fe0;--heat:#e4572e;--acc:light-dark(#1d4ed8,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:700 22px/1.2 Archivo,sans-serif;margin:28px 0 10px}
+.lead{color:var(--mut);max-width:65ch;margin:0}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:20px}
+.plan svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.go{background:var(--heat);color:#fff;border-color:var(--heat)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sl{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.sl label{font-size:14px;color:var(--mut);white-space:nowrap}
+.sl input{flex:1;accent-color:var(--heat);height:44px}
+.sl output{font-weight:600;min-width:44px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mut);font-size:14px;max-width:70ch}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+ul{padding-left:20px;max-width:70ch}
+a{color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Nash Diplomacy: two rooms, one wall</h1>
+<p class="lead">Two people heat their rooms from one shared energy supply of unknown size. Run the winter in silence, then run it again with diplomacy, and compare how long each survives.</p>
+
+<div class="plan">
+<svg id="svg" viewBox="0 0 600 400" role="img" aria-label="Floor plan of two rooms colored by temperature">
+<text x="20" y="24" font-size="13" fill="var(--mut)">Shared energy left (the players cannot see this)</text>
+<rect x="20" y="34" width="560" height="14" rx="7" fill="var(--line)"/>
+<rect id="pool" x="20" y="34" width="560" height="14" rx="7" fill="var(--acc)"/>
+<rect id="rA" x="30" y="78" width="260" height="250" fill="#888"/>
+<rect id="rB" x="310" y="78" width="260" height="250" fill="#888"/>
+<rect x="30" y="78" width="540" height="250" fill="none" stroke="var(--ink)" stroke-width="10"/>
+<rect x="290" y="78" width="20" height="250" fill="var(--ink)" opacity="0.55"/>
+<circle id="hA" cx="160" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
+<circle id="hB" cx="440" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
+<text x="46" y="104" font-size="15" font-weight="600" fill="#fff">Room A</text>
+<text x="326" y="104" font-size="15" font-weight="600" fill="#fff">Room B</text>
+<text id="tA" x="160" y="282" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
+<text id="tB" x="440" y="282" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
+<text id="sA" x="160" y="310" text-anchor="middle" font-size="13" fill="#fff">alive</text>
+<text id="sB" x="440" y="310" text-anchor="middle" font-size="13" fill="#fff">alive</text>
+<g id="flow"><path id="arr" d="" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/></g>
+<text x="30" y="356" font-size="13" fill="var(--mut)">Worry A</text>
+<rect x="100" y="346" width="180" height="10" rx="5" fill="var(--line)"/><rect id="wA" x="100" y="346" width="0" height="10" rx="5" fill="var(--heat)"/>
+<text x="310" y="356" font-size="13" fill="var(--mut)">Worry B</text>
+<rect x="380" y="346" width="180" height="10" rx="5" fill="var(--line)"/><rect id="wB" x="380" y="346" width="0" height="10" rx="5" fill="var(--heat)"/>
+<text id="day" x="300" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Day 0</text>
+</svg>
+</div>
+
+<div class="ctl">
+<div class="seg" role="group" aria-label="Mode">
+<button id="mS" class="on">Silence</button><button id="mD">Diplomacy</button>
+</div>
+<div class="sl"><label for="u">Uncertainty about the supply</label><input id="u" type="range" min="0" max="100" step="5" value="70"><output id="uo">70%</output></div>
+<button id="run" class="go">Run winter</button>
+<button id="cmp">Compare both instantly</button>
+</div>
+
+<h2>Results</h2>
+<table id="res"><thead><tr><th>Mode</th><th class="n">Uncertainty</th><th class="n">A survives</th><th class="n">B survives</th><th class="n">Together</th></tr></thead><tbody></tbody></table>
+<p id="emp" class="empty">No winters run yet. Press Run winter, or Compare both instantly.</p>
+
+<h2>What the two modes mean</h2>
+<ul>
+<li><b>Silence.</b> Each player guards against the unknown on their own. Uncertainty makes them worry, and heat flowing in through the wall looks like the neighbor is hoarding. Worry raises the temperature they aim for, and the supply drains faster.</li>
+<li><b>Diplomacy.</b> The players talk, explain their positions and agree on one shared safety margin. They aim for the same temperature, so no heat crosses the wall and nobody has a reason to worry. Each spends only what both need.</li>
+</ul>
+
+<h2>The model</h2>
+<p class="note">Each room is one temperature, warmed by a heater at its center. The shared wall passes heat at rate 1 per degree of difference and the outer walls lose heat at rate 1.5 per degree above the outside. Outside is −10 °C, each room starts at 18 °C, and a player is out when their room falls below 12 °C. The supply holds 4000 energy units, which the players never see. In silence, worry grows with uncertainty and with heat flowing in from a warmer neighbor, and each degree of worry raises the target temperature. These numbers are illustrative: change the story, and the totals change, but the gap between the modes remains.</p>
+<p class="note">Part of the article <a href="https://claude.ai/artifact/TyfPJdNZMwBQ2623TsipKK">Two rooms, one wall: why diplomacy is the rational choice</a>. Source code on <a href="https://github.com/ninjas1337/Nash-Diplomacy">GitHub</a>.</p>
+</main>
+
+<script>
+{
+const P={Tout:-10,Tmin:12,T0:18,ko:1.5,ks:1,C:8,E:4000,umax:150,G:8,dt:0.01,tmax:200};
+const $=id=>document.getElementById(id);
+let mode='silent',S=null,raf=null;
+const rows=[];
+
+function init(m,U){return{m,U,T:[P.T0-P.Tout,P.T0-P.Tout],fear:m==='silent'?[0.15*U+0.03,0]:[0,0],E:P.E,t:0,dead:[null,null],u:[0,0]};}
+function step(s){
+  const base=P.Tmin+1+2*s.U,dTmin=P.Tmin-P.Tout;
+  const tgt=[0,1].map(i=>Math.min(P.Tmin+14,base+12*s.fear[i])-P.Tout);
+  let u=[0,1].map(i=>{if(s.dead[i]!==null||s.E<=0)return 0;const v=P.ko*tgt[i]+P.ks*(tgt[i]-s.T[1-i])+P.G*(tgt[i]-s.T[i]);return Math.min(P.umax,Math.max(0,v));});
+  const need=(u[0]+u[1])*P.dt;if(need>s.E){const k=s.E/need;u=u.map(x=>x*k);}
+  s.E=Math.max(0,s.E-(u[0]+u[1])*P.dt);s.u=u;
+  const dT=[0,1].map(i=>(u[i]-P.ko*s.T[i]-P.ks*(s.T[i]-s.T[1-i]))/P.C);
+  if(s.m==='silent'){for(let i=0;i<2;i++){const inflow=P.ks*(s.T[1-i]-s.T[i]);s.fear[i]=Math.min(1,Math.max(0,s.fear[i]+P.dt*(0.08*Math.max(0,inflow)+0.02*s.U-0.01*s.fear[i])));}}
+  s.T=s.T.map((x,i)=>x+dT[i]*P.dt);s.t+=P.dt;
+  for(let i=0;i<2;i++)if(s.dead[i]===null&&s.T[i]<dTmin)s.dead[i]=s.t;
+  return !(s.dead[0]!==null&&s.dead[1]!==null)&&s.t<P.tmax;
+}
+function runFull(m,U){const s=init(m,U);while(step(s));return s;}
+
+const stops=[[6,[43,84,200]],[12,[96,150,235]],[15,[240,190,100]],[20,[232,120,60]],[26,[200,55,40]]];
+function col(T){if(T<=stops[0][0])return'rgb('+stops[0][1]+')';for(let k=1;k<stops.length;k++)if(T<=stops[k][0]){const a=stops[k-1],b=stops[k],f=(T-a[0])/(b[0]-a[0]);return'rgb('+a[1].map((v,i)=>Math.round(v+(b[1][i]-v)*f)).join(',')+')';}return'rgb('+stops[4][1]+')';}
+
+function draw(s){
+  const T=s.T.map(x=>x+P.Tout);
+  $('rA').setAttribute('fill',col(T[0]));$('rB').setAttribute('fill',col(T[1]));
+  $('tA').textContent=T[0].toFixed(1)+' °C';$('tB').textContent=T[1].toFixed(1)+' °C';
+  $('sA').textContent=s.dead[0]!==null?'out on day '+Math.round(s.dead[0]):'alive';
+  $('sB').textContent=s.dead[1]!==null?'out on day '+Math.round(s.dead[1]):'alive';
+  $('hA').setAttribute('r',(6+s.u[0]/5).toFixed(1));$('hB').setAttribute('r',(6+s.u[1]/5).toFixed(1));
+  $('pool').setAttribute('width',(560*s.E/P.E).toFixed(1));
+  $('wA').setAttribute('width',(180*s.fear[0]).toFixed(1));$('wB').setAttribute('width',(180*s.fear[1]).toFixed(1));
+  const q=P.ks*(s.T[0]-s.T[1]),mag=Math.min(1,Math.abs(q)/3);
+  if(mag<0.03){$('arr').setAttribute('d','');}
+  else{const dir=q>0?1:-1,L=18+30*mag,h=6+8*mag,cx=300,cy=150;
+    const x0=cx-dir*L/2,x1=cx+dir*L/2;
+    $('arr').setAttribute('d',`M${x0},${cy-h/2} L${x1-dir*h},${cy-h/2} L${x1-dir*h},${cy-h} L${x1},${cy} L${x1-dir*h},${cy+h} L${x1-dir*h},${cy+h/2} L${x0},${cy+h/2} Z`);}
+  $('day').textContent='Day '+Math.floor(s.t)+(s.E<=0?' · supply empty':'');
+}
+
+function addRow(s){
+  const f=x=>x===null?'over 200 days':Math.round(x)+' days';
+  rows.unshift({m:s.m==='silent'?'Silence':'Diplomacy',U:Math.round(s.U*100)+'%',a:f(s.dead[0]),b:f(s.dead[1]),t:Math.round((s.dead[0]||P.tmax)+(s.dead[1]||P.tmax))+' days'});
+  $('res').tBodies[0].innerHTML=rows.slice(0,12).map(r=>`<tr><td>${r.m}</td><td class="n">${r.U}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.t}</td></tr>`).join('');
+  $('emp').style.display='none';
+}
+
+function U(){return $('u').value/100;}
+function setMode(m){mode=m;$('mS').classList.toggle('on',m==='silent');$('mD').classList.toggle('on',m==='talk');reset();}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=null;S=init(mode,U());draw(S);$('run').textContent='Run winter';}
+function loop(){let alive=true;for(let k=0;k<14&&alive;k++)alive=step(S);draw(S);if(alive)raf=requestAnimationFrame(loop);else{raf=null;addRow(S);$('run').textContent='Run again';}}
+
+$('mS').addEventListener('click',()=>setMode('silent'));
+$('mD').addEventListener('click',()=>setMode('talk'));
+$('u').addEventListener('input',()=>{$('uo').textContent=$('u').value+'%';reset();});
+$('run').addEventListener('click',()=>{reset();$('run').textContent='Running…';raf=requestAnimationFrame(loop);});
+$('cmp').addEventListener('click',()=>{reset();const a=runFull('silent',U()),b=runFull('talk',U());addRow(a);addRow(b);});
+reset();
+}
+</script>
+</body>
+</html>
