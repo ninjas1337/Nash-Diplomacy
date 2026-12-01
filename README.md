@@ -6,6 +6,8 @@ An interactive simulation of a thought experiment about diplomacy, built on game
 
 Two people heat their rooms from one shared energy supply of unknown size. A wall separates them: heat that crosses it warms the neighbor, while heat through the outer walls is lost. Run the same winter in silence and with diplomacy, and compare how long each player survives.
 
+This is not a simulation that proves diplomacy always beats silence. It is a minimal dynamic model that shows how information, misperception and relative goals can change strategic behavior around a physically limited shared resource.
+
 ## What it shows
 
 Choose the rooms and how the players behave, then run the winter.
@@ -83,7 +85,7 @@ With uncertainty u between 0 and 1:
 5. Time steps of 0.02 to 0.0025 day change survival by less than 0.01 day; heater energy equals stored plus lost heat to about 1e-11.
 6. Sensitivity over 324 combinations of supply (2000 to 8000), wall transfer k_s (0 to 3), worry strength (6 to 24 °C) and uncertainty (30 to 100%): the order diplomacy, fragile diplomacy, silence held in all of them.
 
-The model is best described as a heat and shared resource simulation with behavior rules inspired by the security dilemma, cheap talk and conditional cooperation. The numbers are illustrative.
+This is not a simulation that proves diplomacy always beats silence. It is a minimal dynamic model that shows how information, misperception and relative goals can change strategic behavior around a physically limited shared resource. The numbers are illustrative.
 
 ## Run locally
 
