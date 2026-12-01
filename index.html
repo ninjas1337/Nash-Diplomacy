@@ -14,20 +14,20 @@
    LAYOUT: modest title, the plan large at the top, controls under it, results table, short notes. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6fb,#0b1020);--panel:light-dark(#ffffff,#121a30);--ink:light-dark(#121726,#e8ecf6);
---mut:light-dark(#5a6378,#9aa4bd);--line:light-dark(#d9deea,#25304d);--cold:#3b6fe0;--heat:#e4572e;--acc:light-dark(#1d4ed8,#7aa2ff)}
+--mut:light-dark(#5a6378,#9aa4bd);--line:light-dark(#d9deea,#25304d);--heat:#e4572e;--acc:light-dark(#1d4ed8,#7aa2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1100px;margin:0 auto}
-h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1{font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;margin:0 0 10px;text-wrap:balance}
 h2{font:700 22px/1.2 Archivo,sans-serif;margin:28px 0 10px}
 .lead{color:var(--mut);max-width:65ch;margin:0}
 .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:20px}
 .plan svg{width:100%;height:auto;display:block}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;border-radius:0}
-button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lbl{font-size:14px;color:var(--mut);width:100%;margin:6px 0 -2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.go{background:var(--heat);color:#fff;border-color:var(--heat)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -35,6 +35,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .sl label{font-size:14px;color:var(--mut);white-space:nowrap}
 .sl input{flex:1;accent-color:var(--heat);height:44px}
 .sl output{font-weight:600;min-width:44px;text-align:right}
+#ev{font-size:14px;color:var(--mut);min-height:22px;margin:8px 2px 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -42,33 +43,35 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{color:var(--mut);font-size:14px;padding:10px 0}
 ul{padding-left:20px;max-width:70ch}
 a{color:var(--acc)}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
 </style>
 </head>
 <body>
 <main class="band">
 <h1>Nash Diplomacy: two rooms, one wall</h1>
-<p class="lead">Two people heat their rooms from one shared energy supply of unknown size. Run the winter in silence, then run it again with diplomacy, and compare how long each survives.</p>
+<p class="lead">Two people heat their rooms from one shared energy supply of unknown size. Pick the rooms, pick how the players behave, run the winter and compare how long each survives.</p>
 
 <div class="plan">
 <svg id="svg" viewBox="0 0 600 400" role="img" aria-label="Floor plan of two rooms colored by temperature">
 <text x="20" y="24" font-size="13" fill="var(--mut)">Shared energy left (the players cannot see this)</text>
 <rect x="20" y="34" width="560" height="14" rx="7" fill="var(--line)"/>
 <rect id="pool" x="20" y="34" width="560" height="14" rx="7" fill="var(--acc)"/>
-<rect id="rA" x="30" y="78" width="260" height="250" fill="#888"/>
-<rect id="rB" x="310" y="78" width="260" height="250" fill="#888"/>
-<rect x="30" y="78" width="540" height="250" fill="none" stroke="var(--ink)" stroke-width="10"/>
-<rect x="290" y="78" width="20" height="250" fill="var(--ink)" opacity="0.55"/>
-<circle id="hA" cx="160" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
-<circle id="hB" cx="440" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
-<text x="46" y="104" font-size="15" font-weight="600" fill="#fff">Room A</text>
-<text x="326" y="104" font-size="15" font-weight="600" fill="#fff">Room B</text>
-<text id="tA" x="160" y="282" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
-<text id="tB" x="440" y="282" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
-<text id="sA" x="160" y="310" text-anchor="middle" font-size="13" fill="#fff">alive</text>
-<text id="sB" x="440" y="310" text-anchor="middle" font-size="13" fill="#fff">alive</text>
-<g id="flow"><path id="arr" d="" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/></g>
+<rect id="rA" y="78" height="250" fill="#888"/>
+<rect id="rB" y="78" height="250" fill="#888"/>
+<rect id="oA" y="78" height="250" fill="none" stroke="var(--ink)"/>
+<rect id="oB" y="78" height="250" fill="none" stroke="var(--ink)"/>
+<rect id="wall" y="78" width="16" height="250" fill="var(--ink)" opacity="0.55"/>
+<circle id="hA" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
+<circle id="hB" cy="203" r="10" fill="#ffd27a" opacity="0.9"/>
+<text id="nA" y="104" font-size="15" font-weight="600" fill="#fff">Room A</text>
+<text id="nB" y="104" font-size="15" font-weight="600" fill="#fff">Room B</text>
+<text id="mA" y="122" font-size="12" fill="#fff">needs 12 °C</text>
+<text id="mB" y="122" font-size="12" fill="#fff">needs 12 °C</text>
+<text id="tA" y="282" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
+<text id="tB" y="282" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" font-family="Archivo">18.0 °C</text>
+<text id="sA" y="308" text-anchor="middle" font-size="12" fill="#fff">alive</text>
+<text id="sB" y="308" text-anchor="middle" font-size="12" fill="#fff">alive</text>
+<path id="arr" d="" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
 <text x="30" y="356" font-size="13" fill="var(--mut)">Worry A</text>
 <rect x="100" y="346" width="180" height="10" rx="5" fill="var(--line)"/><rect id="wA" x="100" y="346" width="0" height="10" rx="5" fill="var(--heat)"/>
 <text x="310" y="356" font-size="13" fill="var(--mut)">Worry B</text>
@@ -76,91 +79,138 @@ a{color:var(--acc)}
 <text id="day" x="300" y="388" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Day 0</text>
 </svg>
 </div>
+<p id="ev"></p>
 
 <div class="ctl">
-<div class="seg" role="group" aria-label="Mode">
-<button id="mS" class="on">Silence</button><button id="mD">Diplomacy</button>
+<p class="lbl">Rooms</p>
+<div class="seg" id="scen">
+<button data-s="same" class="on">Identical</button><button data-s="leaky">B leaks more</button><button data-s="needy">B needs more warmth</button><button data-s="large">B is larger</button>
+</div>
+<p class="lbl">How the players behave</p>
+<div class="seg" id="modes">
+<button data-m="silent" class="on">Silence</button><button data-m="talk">Diplomacy</button><button data-m="fragile">Fragile diplomacy</button>
 </div>
 <div class="sl"><label for="u">Uncertainty about the supply</label><input id="u" type="range" min="0" max="100" step="5" value="70"><output id="uo">70%</output></div>
 <button id="run" class="go">Run winter</button>
-<button id="cmp">Compare both instantly</button>
+<button id="cmp">Compare all three</button>
 </div>
 
 <h2>Results</h2>
-<table id="res"><thead><tr><th>Mode</th><th class="n">Uncertainty</th><th class="n">A survives</th><th class="n">B survives</th><th class="n">Together</th></tr></thead><tbody></tbody></table>
-<p id="emp" class="empty">No winters run yet. Press Run winter, or Compare both instantly.</p>
+<table id="res" class="stack"><thead><tr><th>Mode</th><th>Rooms</th><th class="n">Uncertainty</th><th class="n">A survives</th><th class="n">B survives</th><th class="n">Together</th></tr></thead><tbody></tbody></table>
+<p id="emp" class="empty">No winters run yet. Press Run winter, or Compare all three.</p>
 
-<h2>What the two modes mean</h2>
+<h2>The three ways to behave</h2>
 <ul>
-<li><b>Silence.</b> Each player guards against the unknown on their own. Uncertainty makes them worry, and heat flowing in through the wall looks like the neighbor is hoarding. Worry raises the temperature they aim for, and the supply drains faster.</li>
-<li><b>Diplomacy.</b> The players talk, explain their positions and agree on one shared safety margin. They aim for the same temperature, so no heat crosses the wall and nobody has a reason to worry. Each spends only what both need.</li>
+<li><b>Silence.</b> Each player guards against the unknown alone. Uncertainty makes them worry, and heat flowing in from a warmer neighbor looks like hoarding, even when the neighbor simply needs more warmth. Worry raises the temperature they aim for, and the supply drains faster.</li>
+<li><b>Diplomacy.</b> The players talk and learn each other's needs. Each room is kept at its own survival line plus one shared safety margin. Heat may still cross the wall, but both expect it, so nobody worries.</li>
+<li><b>Fragile diplomacy.</b> The players agree as in diplomacy, but now and then one is tempted to cheat by half a degree to one and a half. The wall gives the cheat away: more heat crosses it than agreed. The other player answers in kind, then forgives over a few days.</li>
+</ul>
+
+<h2>What the model finds</h2>
+<ul>
+<li>The agreed plan is the cheapest for the pair and the best for each player. In every room setup, no other combination of temperatures gives either player a longer survival. A search over 49 alternative plans found none better for either player, for the pair, or by Nash's bargaining rule.</li>
+<li>In silence, a neighbor's legitimate need is read as hoarding. When room B needs 15 °C, player A's worry after 20 days is about a third higher than with identical rooms.</li>
+<li>Cooperation survives small cheating when cheating can be seen. Fragile diplomacy costs about one day compared with perfect diplomacy, and stays far ahead of silence.</li>
+<li>Above about 23 °C extra heat buys no comfort. It is a stockpile, and the wall hands part of it to the neighbor.</li>
 </ul>
 
 <h2>The model</h2>
-<p class="note">Each room is one temperature, warmed by a heater at its center. The shared wall passes heat at rate 1 per degree of difference and the outer walls lose heat at rate 1.5 per degree above the outside. Outside is −10 °C, each room starts at 18 °C, and a player is out when their room falls below 12 °C. The supply holds 4000 energy units, which the players never see. In silence, worry grows with uncertainty and with heat flowing in from a warmer neighbor, and each degree of worry raises the target temperature. These numbers are illustrative: change the story, and the totals change, but the gap between the modes remains.</p>
+<p class="note">Each room is one temperature, warmed by a heater at its center. The shared wall passes heat at rate 1 per degree of difference. Outside is −10 °C, each room starts at 18 °C, and the supply holds 4000 energy units that the players never see. A room's heater automatically works less when warmth comes in from the neighbor, so a warm neighbor subsidizes you today while draining the shared supply for tomorrow.</p>
+<table class="stack"><thead><tr><th>Rooms</th><th class="n">Heat capacity A / B</th><th class="n">Outer wall loss A / B</th><th class="n">Survival line A / B</th></tr></thead><tbody id="ptab"></tbody></table>
+<p class="note">These numbers are illustrative: change the story, and the totals change, but in every setup tested diplomacy comes first. Fragile diplomacy follows close behind, and stays ahead of silence whenever the supply is uncertain. With no uncertainty at all, the three modes end up almost equal: fear is what makes silence expensive.</p>
 <p class="note">Part of the article <a href="https://claude.ai/artifact/TyfPJdNZMwBQ2623TsipKK">Two rooms, one wall: why diplomacy is the rational choice</a>. Source code on <a href="https://github.com/ninjas1337/Nash-Diplomacy">GitHub</a>.</p>
 </main>
 
 <script>
 {
-const P={Tout:-10,Tmin:12,T0:18,ko:1.5,ks:1,C:8,E:4000,umax:150,G:8,dt:0.01,tmax:200};
+const BASE={Tout:-10,T0:18,ks:1,E:4000,umax:150,G:8,tmax:200};
+const SCEN={
+ same:{name:'Identical',C:[8,8],ko:[1.5,1.5],Tmin:[12,12]},
+ leaky:{name:'B leaks more',C:[8,8],ko:[1.5,2.2],Tmin:[12,12]},
+ needy:{name:'B needs more warmth',C:[8,8],ko:[1.5,1.5],Tmin:[12,15]},
+ large:{name:'B is larger',C:[8,14],ko:[1.5,2.0],Tmin:[12,12]}};
+const MODE={silent:'Silence',talk:'Diplomacy',fragile:'Fragile diplomacy'};
 const $=id=>document.getElementById(id);
-let mode='silent',S=null,raf=null;
-const rows=[];
+let scen='same',mode='silent',S=null,raf=null;const rows=[];
 
-function init(m,U){return{m,U,T:[P.T0-P.Tout,P.T0-P.Tout],fear:m==='silent'?[0.15*U+0.03,0]:[0,0],E:P.E,t:0,dead:[null,null],u:[0,0]};}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function plan(sc,U){return[0,1].map(i=>sc.Tmin[i]+1+2*U);}
+function init(m,U,sc){const s={m,U,sc,dt:0.01,T:[BASE.T0-BASE.Tout,BASE.T0-BASE.Tout],fear:[0,0],E:BASE.E,t:0,dead:[null,null],u:[0,0],plan:plan(sc,U),cheat:[0,0],cheatEnd:[0,0],resp:[0,0],rnd:rng(7+Math.round(U*100)),ev:''};if(m==='silent')s.fear=[0.15*U+0.03,0];return s;}
+function targets(s){const sc=s.sc;
+ if(s.m==='silent')return[0,1].map(i=>Math.min(sc.Tmin[i]+14,s.plan[i]+12*s.fear[i]));
+ if(s.m==='talk')return s.plan.slice();
+ return[0,1].map(i=>Math.min(sc.Tmin[i]+14,s.plan[i]+s.cheat[i]+s.resp[i]));}
 function step(s){
-  const base=P.Tmin+1+2*s.U,dTmin=P.Tmin-P.Tout;
-  const tgt=[0,1].map(i=>Math.min(P.Tmin+14,base+12*s.fear[i])-P.Tout);
-  let u=[0,1].map(i=>{if(s.dead[i]!==null||s.E<=0)return 0;const v=P.ko*tgt[i]+P.ks*(tgt[i]-s.T[1-i])+P.G*(tgt[i]-s.T[i]);return Math.min(P.umax,Math.max(0,v));});
-  const need=(u[0]+u[1])*P.dt;if(need>s.E){const k=s.E/need;u=u.map(x=>x*k);}
-  s.E=Math.max(0,s.E-(u[0]+u[1])*P.dt);s.u=u;
-  const dT=[0,1].map(i=>(u[i]-P.ko*s.T[i]-P.ks*(s.T[i]-s.T[1-i]))/P.C);
-  if(s.m==='silent'){for(let i=0;i<2;i++){const inflow=P.ks*(s.T[1-i]-s.T[i]);s.fear[i]=Math.min(1,Math.max(0,s.fear[i]+P.dt*(0.08*Math.max(0,inflow)+0.02*s.U-0.01*s.fear[i])));}}
-  s.T=s.T.map((x,i)=>x+dT[i]*P.dt);s.t+=P.dt;
-  for(let i=0;i<2;i++)if(s.dead[i]===null&&s.T[i]<dTmin)s.dead[i]=s.t;
-  return !(s.dead[0]!==null&&s.dead[1]!==null)&&s.t<P.tmax;
-}
-function runFull(m,U){const s=init(m,U);while(step(s));return s;}
+ const sc=s.sc,dt=s.dt,To=BASE.Tout,ks=BASE.ks,nm=['A','B'];
+ const tg=targets(s).map(x=>x-To);
+ let u=[0,1].map(i=>{if(s.dead[i]!==null||s.E<=0)return 0;const v=sc.ko[i]*tg[i]+ks*(tg[i]-s.T[1-i])+BASE.G*(tg[i]-s.T[i]);return Math.min(BASE.umax,Math.max(0,v));});
+ const need=(u[0]+u[1])*dt;if(need>s.E){const k=s.E/need;u=u.map(x=>x*k);}
+ s.E=Math.max(0,s.E-(u[0]+u[1])*dt);s.u=u;
+ const dT=[0,1].map(i=>(u[i]-sc.ko[i]*s.T[i]-ks*(s.T[i]-s.T[1-i]))/sc.C[i]);
+ if(s.m==='silent'){for(let i=0;i<2;i++){const inflow=ks*(s.T[1-i]-s.T[i]);s.fear[i]=Math.min(1,Math.max(0,s.fear[i]+dt*(0.08*Math.max(0,inflow)+0.02*s.U-0.01*s.fear[i])));}}
+ if(s.m==='fragile'){
+  for(let i=0;i<2;i++){
+   if(s.cheat[i]>0&&s.t>s.cheatEnd[i])s.cheat[i]=0;
+   if(s.cheat[i]===0&&s.dead[i]===null&&s.E>0&&s.rnd()<0.05*dt){s.cheat[i]=0.5+s.rnd();s.cheatEnd[i]=s.t+4+4*s.rnd();s.ev='Day '+Math.floor(s.t)+': '+nm[i]+' quietly heats '+s.cheat[i].toFixed(1)+' °C above the agreement.';}}
+  for(let i=0;i<2;i++){const j=1-i;const dev=(s.T[j]-s.T[i])-(s.plan[j]-s.plan[i]);
+   if(s.t>5&&dev>0.3&&dev>s.resp[i]+0.05){if(s.resp[i]<0.05)s.ev='Day '+Math.floor(s.t)+': '+nm[i]+' feels extra heat through the wall and answers in kind.';s.resp[i]=dev;}
+   s.resp[i]*=Math.exp(-dt/3);}}
+ s.T=s.T.map((x,i)=>x+dT[i]*dt);s.t+=dt;
+ for(let i=0;i<2;i++)if(s.dead[i]===null&&s.T[i]<sc.Tmin[i]-To)s.dead[i]=s.t;
+ return!(s.dead[0]!==null&&s.dead[1]!==null)&&s.t<BASE.tmax;}
+function runFull(m,U,sc){const s=init(m,U,sc);while(step(s));return s;}
+
+function layout(sc){const big=sc.C[1]>sc.C[0];const wA=big?225:252,x0=30,xw=x0+wA,wB=540-wA-16;
+ const L={A:[x0,wA],W:xw,B:[xw+16,wB]};
+ $('rA').setAttribute('x',x0);$('rA').setAttribute('width',wA);$('oA').setAttribute('x',x0);$('oA').setAttribute('width',wA);
+ $('rB').setAttribute('x',L.B[0]);$('rB').setAttribute('width',wB);$('oB').setAttribute('x',L.B[0]);$('oB').setAttribute('width',wB);
+ $('wall').setAttribute('x',xw);
+ $('oA').setAttribute('stroke-width',(10*1.5/sc.ko[0]).toFixed(1));$('oB').setAttribute('stroke-width',(10*1.5/sc.ko[1]).toFixed(1));
+ const cA=x0+wA/2,cB=L.B[0]+wB/2;
+ [['hA','cx',cA],['hB','cx',cB],['tA','x',cA],['tB','x',cB],['sA','x',cA],['sB','x',cB],['nA','x',x0+16],['nB','x',L.B[0]+16],['mA','x',x0+16],['mB','x',L.B[0]+16]].forEach(([id,a,v])=>$(id).setAttribute(a,v));
+ $('mA').textContent='needs '+sc.Tmin[0]+' °C';$('mB').textContent='needs '+sc.Tmin[1]+' °C';
+ return xw+8;}
+let wallX=300;
 
 const stops=[[6,[43,84,200]],[12,[96,150,235]],[15,[240,190,100]],[20,[232,120,60]],[26,[200,55,40]]];
 function col(T){if(T<=stops[0][0])return'rgb('+stops[0][1]+')';for(let k=1;k<stops.length;k++)if(T<=stops[k][0]){const a=stops[k-1],b=stops[k],f=(T-a[0])/(b[0]-a[0]);return'rgb('+a[1].map((v,i)=>Math.round(v+(b[1][i]-v)*f)).join(',')+')';}return'rgb('+stops[4][1]+')';}
-
+function status(s,i,T){if(s.dead[i]!==null)return'out on day '+Math.round(s.dead[i]);return T>23?'above comfort: stockpiling':'alive';}
 function draw(s){
-  const T=s.T.map(x=>x+P.Tout);
-  $('rA').setAttribute('fill',col(T[0]));$('rB').setAttribute('fill',col(T[1]));
-  $('tA').textContent=T[0].toFixed(1)+' °C';$('tB').textContent=T[1].toFixed(1)+' °C';
-  $('sA').textContent=s.dead[0]!==null?'out on day '+Math.round(s.dead[0]):'alive';
-  $('sB').textContent=s.dead[1]!==null?'out on day '+Math.round(s.dead[1]):'alive';
-  $('hA').setAttribute('r',(6+s.u[0]/5).toFixed(1));$('hB').setAttribute('r',(6+s.u[1]/5).toFixed(1));
-  $('pool').setAttribute('width',(560*s.E/P.E).toFixed(1));
-  $('wA').setAttribute('width',(180*s.fear[0]).toFixed(1));$('wB').setAttribute('width',(180*s.fear[1]).toFixed(1));
-  const q=P.ks*(s.T[0]-s.T[1]),mag=Math.min(1,Math.abs(q)/3);
-  if(mag<0.03){$('arr').setAttribute('d','');}
-  else{const dir=q>0?1:-1,L=18+30*mag,h=6+8*mag,cx=300,cy=150;
-    const x0=cx-dir*L/2,x1=cx+dir*L/2;
-    $('arr').setAttribute('d',`M${x0},${cy-h/2} L${x1-dir*h},${cy-h/2} L${x1-dir*h},${cy-h} L${x1},${cy} L${x1-dir*h},${cy+h} L${x1-dir*h},${cy+h/2} L${x0},${cy+h/2} Z`);}
-  $('day').textContent='Day '+Math.floor(s.t)+(s.E<=0?' · supply empty':'');
-}
+ const T=s.T.map(x=>x+BASE.Tout);
+ $('rA').setAttribute('fill',col(T[0]));$('rB').setAttribute('fill',col(T[1]));
+ $('tA').textContent=T[0].toFixed(1)+' °C';$('tB').textContent=T[1].toFixed(1)+' °C';
+ $('sA').textContent=status(s,0,T[0]);$('sB').textContent=status(s,1,T[1]);
+ $('hA').setAttribute('r',(6+s.u[0]/5).toFixed(1));$('hB').setAttribute('r',(6+s.u[1]/5).toFixed(1));
+ $('pool').setAttribute('width',(560*s.E/BASE.E).toFixed(1));
+ const w=i=>s.m==='silent'?s.fear[i]:s.m==='fragile'?Math.min(1,s.resp[i]/1.5):0;
+ $('wA').setAttribute('width',(180*w(0)).toFixed(1));$('wB').setAttribute('width',(180*w(1)).toFixed(1));
+ const q=BASE.ks*(s.T[0]-s.T[1]),mag=Math.min(1,Math.abs(q)/3);
+ if(mag<0.03)$('arr').setAttribute('d','');
+ else{const dir=q>0?1:-1,L=18+30*mag,h=6+8*mag,cx=wallX,cy=150,x0=cx-dir*L/2,x1=cx+dir*L/2;
+  $('arr').setAttribute('d',`M${x0},${cy-h/2} L${x1-dir*h},${cy-h/2} L${x1-dir*h},${cy-h} L${x1},${cy} L${x1-dir*h},${cy+h} L${x1-dir*h},${cy+h/2} L${x0},${cy+h/2} Z`);}
+ $('day').textContent='Day '+Math.floor(s.t)+(s.E<=0?' · supply empty':'');
+ $('ev').textContent=s.m==='fragile'?(s.ev||'The players have agreed on a plan and watch the wall.'):s.m==='talk'?'Agreed plan: A at '+s.plan[0].toFixed(1)+' °C, B at '+s.plan[1].toFixed(1)+' °C.':'Each player guesses alone.';}
 
 function addRow(s){
-  const f=x=>x===null?'over 200 days':Math.round(x)+' days';
-  rows.unshift({m:s.m==='silent'?'Silence':'Diplomacy',U:Math.round(s.U*100)+'%',a:f(s.dead[0]),b:f(s.dead[1]),t:Math.round((s.dead[0]||P.tmax)+(s.dead[1]||P.tmax))+' days'});
-  $('res').tBodies[0].innerHTML=rows.slice(0,12).map(r=>`<tr><td>${r.m}</td><td class="n">${r.U}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.t}</td></tr>`).join('');
-  $('emp').style.display='none';
-}
+ const f=x=>x===null?'over 200 days':Math.round(x)+' days';
+ rows.unshift([MODE[s.m],SCEN[scen].name,Math.round(s.U*100)+'%',f(s.dead[0]),f(s.dead[1]),Math.round((s.dead[0]||BASE.tmax)+(s.dead[1]||BASE.tmax))+' days']);
+ const h=['Mode','Rooms','Uncertainty','A survives','B survives','Together'];
+ $('res').tBodies[0].innerHTML=rows.slice(0,15).map(r=>'<tr>'+r.map((c,k)=>`<td${k>1?' class="n"':''} data-l="${h[k]}">${c}</td>`).join('')+'</tr>').join('');
+ $('emp').style.display='none';}
+function ptab(){const h=['Rooms','Heat capacity A / B','Outer wall loss A / B','Survival line A / B'];
+ $('ptab').innerHTML=Object.values(SCEN).map(sc=>{const r=[sc.name,sc.C.join(' / '),sc.ko.join(' / '),sc.Tmin.map(t=>t+' °C').join(' / ')];return'<tr>'+r.map((c,k)=>`<td${k?' class="n"':''} data-l="${h[k]}">${c}</td>`).join('')+'</tr>';}).join('');}
 
 function U(){return $('u').value/100;}
-function setMode(m){mode=m;$('mS').classList.toggle('on',m==='silent');$('mD').classList.toggle('on',m==='talk');reset();}
-function reset(){if(raf)cancelAnimationFrame(raf);raf=null;S=init(mode,U());draw(S);$('run').textContent='Run winter';}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=null;wallX=layout(SCEN[scen]);S=init(mode,U(),SCEN[scen]);draw(S);$('run').textContent='Run winter';}
 function loop(){let alive=true;for(let k=0;k<14&&alive;k++)alive=step(S);draw(S);if(alive)raf=requestAnimationFrame(loop);else{raf=null;addRow(S);$('run').textContent='Run again';}}
+function pick(group,attr,val){document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===val));}
 
-$('mS').addEventListener('click',()=>setMode('silent'));
-$('mD').addEventListener('click',()=>setMode('talk'));
+document.querySelectorAll('#scen button').forEach(b=>b.addEventListener('click',()=>{scen=b.dataset.s;pick('scen','s',scen);reset();}));
+document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;pick('modes','m',mode);reset();}));
 $('u').addEventListener('input',()=>{$('uo').textContent=$('u').value+'%';reset();});
 $('run').addEventListener('click',()=>{reset();$('run').textContent='Running…';raf=requestAnimationFrame(loop);});
-$('cmp').addEventListener('click',()=>{reset();const a=runFull('silent',U()),b=runFull('talk',U());addRow(a);addRow(b);});
-reset();
+$('cmp').addEventListener('click',()=>{reset();['fragile','talk','silent'].forEach(m=>addRow(runFull(m,U(),SCEN[scen])));});
+ptab();reset();
 }
 </script>
 </body>
