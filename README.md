@@ -53,3 +53,7 @@ Open `index.html` in any modern browser. No build step or dependencies.
 ## Author
 
 Sanjin Redzic · ORCID [0009-0006-7034-6869](https://orcid.org/0009-0006-7034-6869)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
