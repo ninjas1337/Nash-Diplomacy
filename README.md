@@ -16,26 +16,25 @@ Choose the rooms and how the players behave, then run the winter.
 
 - **Silence:** each player guards against the unknown alone. Uncertainty creates worry, and heat flowing in from a warmer neighbor looks like hoarding, even when the neighbor simply needs more warmth. Worry raises the temperature each player aims for, and the supply drains faster.
 - **Diplomacy:** the players talk and learn each other's needs. Each room is kept at its own survival line plus one shared safety margin. Heat may still cross the wall, but both expect it.
-- **Fragile diplomacy:** the players agree, but now and then one cheats by 0.5 to 1.5 °C. The wall gives the cheat away, the other answers in kind, then forgives over a few days.
+- **Fragile diplomacy:** the players agree, but now and then one cheats by 0.5 to 1.5 °C. In the idealized model the deviation shows up as extra heat through the wall; the other answers in kind, then forgives over a few days.
 
 ## What the model finds
 
 At 70% uncertainty (days each player survives, A / B):
 
-| Rooms | Silence | Diplomacy | Fragile diplomacy |
+| Rooms | Silence | Diplomacy | Fragile diplomacy (mean of 500 runs) |
 | --- | --- | --- | --- |
 | Identical | 47 / 47 | 56 / 56 | 55 / 55 |
 | B leaks more | 39 / 39 | 45 / 45 | 45 / 45 |
 | B needs more warmth | 45 / 44 | 52 / 52 | 52 / 52 |
 | B is larger | 41 / 41 | 48 / 48 | 48 / 48 |
 
-- **The agreed plan is the cheapest for the pair and the best for each player.** A search over 49 alternative temperature plans found none better for either player, for the sum, or by Nash's bargaining rule (maximizing the product of both players' gains over silence). With a shared supply, there is no real conflict of interest, only fear and misunderstanding.
-- **In silence, a legitimate need is read as hoarding.** When room B needs 15 °C, player A's worry after 20 days is about a third higher than with identical rooms.
-- **Cooperation survives small cheating when it can be seen.** Fragile diplomacy costs about one day compared with perfect diplomacy and stays ahead of silence whenever the supply is uncertain.
-- **Heat above comfort is a stockpile.** Above about 23 °C extra heat buys no comfort, and the wall hands part of it to the neighbor.
-- **A warm neighbor is a subsidy and a warning.** Your heater works less when warmth comes through the wall, but the shared supply drains faster.
-
-The underlying game is a stag hunt: cooperation and mutual hoarding are both Nash equilibria, and beliefs about the other player decide which one is reached.
+- **With survival days as the payoff, holding back is each player's best reply.** A 2 × 2 test of the agreed rule against the worry rule (all four room setups) and a 0.1 °C search over constant temperatures (identical and needier rooms) both show that heating no more than needed is the best reply whatever the neighbor does. Both holding back is the only Nash equilibrium; mutual hoarding is not one. The game is therefore not a stag hunt.
+- **With outlasting the other as the payoff, hoarding becomes the best reply.** Both escalate, and both lose: in identical rooms, both at 22 °C survive about 43 days, against about 62 days at 12.1 °C. This is an arms race, close to a prisoner's dilemma.
+- **The losses in silence come from the worry rule.** Worry is an assumption about people built into the model, in the spirit of Jervis's spiral model of misperception. With no heat through the shared wall (k_s = 0), silence still costs 6 to 7 days, because uncertainty alone drives the worry.
+- **Unequal rooms create a common interest, not identical interests.** A needier room uses more of the shared supply, which is a real question of fairness. In the tested scenarios most of the loss comes from uncertainty and defensive overheating.
+- **Visible deviations keep cooperation cheap.** Fragile diplomacy costs about 0.8 days compared with perfect diplomacy (standard deviation 0.3 days over 500 runs). In the idealized model, a lasting deviation is visible as extra heat through the wall; in real buildings, a deviation shows that something changed, not why.
+- **Heat above comfort acts like a visible but leaky stockpile.** The 23 °C comfort limit is an assumption, not a model result.
 
 ## The model
 
@@ -46,6 +45,8 @@ C_A dT_A/dt = u_A - k_A (T_A - T_out) - k_s (T_A - T_B)
 C_B dT_B/dt = u_B - k_B (T_B - T_out) - k_s (T_B - T_A)
 ```
 
+Adding the two equations cancels the shared wall terms: the wall moves heat between the players but loses none.
+
 | Rooms | Heat capacity C A / B | Outer wall loss k A / B | Survival line A / B |
 | --- | --- | --- | --- |
 | Identical | 8 / 8 | 1.5 / 1.5 | 12 / 12 °C |
@@ -53,7 +54,36 @@ C_B dT_B/dt = u_B - k_B (T_B - T_out) - k_s (T_B - T_A)
 | B needs more warmth | 8 / 8 | 1.5 / 1.5 | 12 / 15 °C |
 | B is larger | 8 / 14 | 1.5 / 2.0 | 12 / 12 °C |
 
-Shared wall conductance k_s = 1, outside −10 °C, start 18 °C, shared supply 4000 units (hidden from the players). Agreed temperature = survival line + 1 °C + 2 °C × uncertainty. The numbers are illustrative: changing them changes the totals, not the order of the modes.
+Shared wall conductance k_s = 1, outside −10 °C, start 18 °C, shared supply 4000 units, explicit Euler integration with a time step of 0.01 day.
+
+### The game
+
+- **Players:** A and B.
+- **Choice:** a target temperature, which may change over time; a heater controller follows it, limited by the supply.
+- **Information:** each player knows both room temperatures and the physics, but not the remaining supply.
+- **Payoff:** days until the player's own room falls below its survival line (capped at 200). The run continues until both are out. A second payoff, own days minus the neighbor's days, is used to test outlasting.
+
+### Behavior rules
+
+With uncertainty u between 0 and 1:
+
+- **Agreed target:** survival line + 1 °C + 2u °C.
+- **Silence:** agreed target + 12 °C × W_i (capped at survival line + 14 °C), where the worry W_i in [0, 1] follows
+  `dW_i/dt = 0.08 max(0, T_j - T_i) + 0.02 u - 0.01 W_i`, with W_A(0) = 0.15u + 0.03 and W_B(0) = 0.
+- **Fragile diplomacy:** agreed target + cheat + response. Cheats arrive at a rate of 0.05 per day, are 0.5 to 1.5 °C and last 4 to 8 days. After day 5, a deviation of more than 0.3 °C above the agreed temperature difference is answered by the same amount, and the answer decays with a time constant of 3 days.
+
+### Checks
+
+`node checks/run-checks.js` reproduces all of the following:
+
+1. Best-response test of the agreed rule against the worry rule for every room setup.
+2. Best constant temperature on a 0.1 °C grid, for own survival and for outlasting.
+3. Control run with no heat through the shared wall (k_s = 0).
+4. 500 Monte Carlo runs of fragile diplomacy per room setup.
+5. Time steps of 0.02 to 0.0025 day change survival by less than 0.01 day; heater energy equals stored plus lost heat to about 1e-11.
+6. Sensitivity over 324 combinations of supply (2000 to 8000), wall transfer k_s (0 to 3), worry strength (6 to 24 °C) and uncertainty (30 to 100%): the order diplomacy, fragile diplomacy, silence held in all of them.
+
+The model is best described as a heat and shared resource simulation with behavior rules inspired by the security dilemma, cheap talk and conditional cooperation. The numbers are illustrative.
 
 ## Run locally
 
@@ -61,11 +91,12 @@ Open `index.html` in any modern browser. No build step or dependencies.
 
 ## References
 
+- Axelrod, R. (1984). *The Evolution of Cooperation*. Basic Books.
 - Nash, J. F. (1950). Equilibrium points in n-person games. *PNAS* 36(1), 48–49. https://doi.org/10.1073/pnas.36.1.48
 - Nash, J. F. (1950). The bargaining problem. *Econometrica* 18(2), 155–162. https://doi.org/10.2307/1907266
 - Hardin, G. (1968). The tragedy of the commons. *Science* 162(3859), 1243–1248. https://doi.org/10.1126/science.162.3859.1243
+- Jervis, R. (1976). *Perception and Misperception in International Politics*. Princeton University Press.
 - Jervis, R. (1978). Cooperation under the security dilemma. *World Politics* 30(2), 167–214. https://doi.org/10.2307/2009958
-- Diamond, D. W. and Dybvig, P. H. (1983). Bank runs, deposit insurance, and liquidity. *Journal of Political Economy* 91(3), 401–419. https://doi.org/10.1086/261155
 - Farrell, J. and Rabin, M. (1996). Cheap talk. *Journal of Economic Perspectives* 10(3), 103–118. https://doi.org/10.1257/jep.10.3.103
 - Ostrom, E. (1990). *Governing the Commons*. Cambridge University Press.
 - Incropera, F. P. et al. (2007). *Fundamentals of Heat and Mass Transfer*, 6th ed. Wiley.

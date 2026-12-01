@@ -103,21 +103,23 @@ a{color:var(--acc)}
 <ul>
 <li><b>Silence.</b> Each player guards against the unknown alone. Uncertainty makes them worry, and heat flowing in from a warmer neighbor looks like hoarding, even when the neighbor simply needs more warmth. Worry raises the temperature they aim for, and the supply drains faster.</li>
 <li><b>Diplomacy.</b> The players talk and learn each other's needs. Each room is kept at its own survival line plus one shared safety margin. Heat may still cross the wall, but both expect it, so nobody worries.</li>
-<li><b>Fragile diplomacy.</b> The players agree as in diplomacy, but now and then one is tempted to cheat by half a degree to one and a half. The wall gives the cheat away: more heat crosses it than agreed. The other player answers in kind, then forgives over a few days.</li>
+<li><b>Fragile diplomacy.</b> The players agree as in diplomacy, but now and then one cheats by half a degree to one and a half. In this idealized model a lasting deviation shows up as more heat through the wall than agreed. The other player answers in kind, then forgives over a few days.</li>
 </ul>
 
 <h2>What the model finds</h2>
 <ul>
-<li>The agreed plan is the cheapest for the pair and the best for each player. In every room setup, no other combination of temperatures gives either player a longer survival. A search over 49 alternative plans found none better for either player, for the pair, or by Nash's bargaining rule.</li>
-<li>In silence, a neighbor's legitimate need is read as hoarding. When room B needs 15 °C, player A's worry after 20 days is about a third higher than with identical rooms.</li>
-<li>Cooperation survives small cheating when cheating can be seen. Fragile diplomacy costs about one day compared with perfect diplomacy, and stays far ahead of silence.</li>
-<li>Above about 23 °C extra heat buys no comfort. It is a stockpile, and the wall hands part of it to the neighbor.</li>
+<li>If each player wants to survive as long as possible, holding back is the best reply whatever the neighbor does, in all four room setups. Both holding back is the only Nash equilibrium, and mutual hoarding is not one.</li>
+<li>If each player wants to outlast the other, hoarding becomes the best reply and both escalate. In identical rooms, both at 22 °C survive about 43 days, against about 62 days at 12.1 °C.</li>
+<li>The losses in silence come from the worry rule, an assumption about people built into the model. With no heat through the wall at all, silence still costs 6 to 7 days, because uncertainty alone drives the worry.</li>
+<li>Fragile diplomacy cost about 0.8 days compared with perfect diplomacy across 500 random runs (spread 0.3 days), and stayed far ahead of silence.</li>
+<li>Above about 23 °C, a comfort limit assumed here, extra heat acts like a visible but leaky stockpile.</li>
 </ul>
 
 <h2>The model</h2>
-<p class="note">Each room is one temperature, warmed by a heater at its center. The shared wall passes heat at rate 1 per degree of difference. Outside is −10 °C, each room starts at 18 °C, and the supply holds 4000 energy units that the players never see. A room's heater automatically works less when warmth comes in from the neighbor, so a warm neighbor subsidizes you today while draining the shared supply for tomorrow.</p>
+<p class="note">Each room is one temperature, warmed by a heater at its center: C<sub>i</sub> dT<sub>i</sub>/dt = u<sub>i</sub> − k<sub>i</sub>(T<sub>i</sub> − T<sub>out</sub>) − k<sub>s</sub>(T<sub>i</sub> − T<sub>j</sub>), with k<sub>s</sub> = 1 for the shared wall. Outside is −10 °C, each room starts at 18 °C, and the supply holds 4000 energy units that the players never see. A heater automatically works less when warmth comes in from the neighbor, so a warm neighbor subsidizes you today while draining the shared supply for tomorrow.</p>
+<p class="note">Each player chooses a target temperature; the heater follows it. A player knows both room temperatures and the physics, but not the supply left. The payoff is the number of days until the player's own room falls below its survival line; the run continues until both are out. With uncertainty u from 0 to 1, the agreed target is the survival line + 1 °C + 2u °C. In silence the target rises by 12 °C × W, where the worry W runs from 0 to 1 and grows by 0.08 per day per degree that the neighbor is warmer, plus 0.02u per day, and fades by 1% per day. In fragile diplomacy, cheats of 0.5 to 1.5 °C arrive about once every 20 days and last 4 to 8 days; a deviation above 0.3 °C is answered in kind, and the answer fades with a time constant of 3 days.</p>
 <table class="stack"><thead><tr><th>Rooms</th><th class="n">Heat capacity A / B</th><th class="n">Outer wall loss A / B</th><th class="n">Survival line A / B</th></tr></thead><tbody id="ptab"></tbody></table>
-<p class="note">These numbers are illustrative: change the story, and the totals change, but in every setup tested diplomacy comes first. Fragile diplomacy follows close behind, and stays ahead of silence whenever the supply is uncertain. With no uncertainty at all, the three modes end up almost equal: fear is what makes silence expensive.</p>
+<p class="note">These numbers are illustrative. Across 324 tested combinations of supply size, wall heat transfer, worry strength and uncertainty, the order stayed the same: diplomacy first, fragile diplomacy second, silence last. With no uncertainty at all, the three modes end up almost equal. The checks are in the repository on GitHub.</p>
 <p class="note">Part of the article <a href="https://claude.ai/artifact/TyfPJdNZMwBQ2623TsipKK">Two rooms, one wall: why diplomacy is the rational choice</a>. Source code on <a href="https://github.com/ninjas1337/Nash-Diplomacy">GitHub</a>.</p>
 </main>
 
