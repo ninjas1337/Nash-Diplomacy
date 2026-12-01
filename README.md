@@ -38,6 +38,16 @@ At 70% uncertainty (days each player survives, A / B):
 - **Visible deviations keep cooperation cheap.** Fragile diplomacy costs about 0.8 days compared with perfect diplomacy (standard deviation 0.3 days over 500 runs). In the idealized model, a lasting deviation is visible as extra heat through the wall; in real buildings, a deviation shows that something changed, not why.
 - **Heat above comfort acts like a visible but leaky stockpile.** The 23 °C comfort limit is an assumption, not a model result.
 
+### Two different problems
+
+| | Survival as the payoff | Outlasting the other as the payoff |
+| --- | --- | --- |
+| Self-interest and common interest | Point the same way | Pull apart |
+| What goes wrong | Misperception and uncertainty | Strategic escalation |
+| What helps | Information: talking, explaining, sharing facts | Commitment: binding agreements, mutual verification and a change of goal |
+
+Cheap talk carries credible information only when interests are close enough (Farrell and Rabin, 1996), so talking solves the first problem but not the second on its own. The shared wall plays three roles: it connects the players physically, it hides their intentions, and it is the channel through which deviations from an agreement can be seen.
+
 ## The model
 
 Each room is treated as a single temperature (a lumped model), warmed by a heater at its center:
