@@ -8,6 +8,8 @@ Two people heat their rooms from one shared energy supply of unknown size. A wal
 
 This is not a simulation that proves diplomacy always beats silence. It is a minimal dynamic model that shows how information, misperception and relative goals can change strategic behavior around a physically limited shared resource.
 
+Nothing here is a new theory. The project presents well-known results from game theory and heat transfer in a setting most people can relate to: two cold rooms sharing a wall. The intent is to show in plain terms why communication, sharing information and diplomacy beat silence, for each side and for both together. It is a foundation for that argument, not a recipe: people are far more complex than any model.
+
 ## What it shows
 
 Choose the rooms and how the players behave, then run the winter.
