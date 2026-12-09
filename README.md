@@ -33,8 +33,17 @@ At 70% uncertainty (days each player survives, A / B):
 | B needs more warmth | 45 / 44 | 52 / 52 | 52 / 52 |
 | B is larger | 41 / 41 | 48 / 48 | 48 / 48 |
 
+How the gain from talking grows with uncertainty (identical rooms, days each player survives; the gain is computed from the unrounded days):
+
+| Uncertainty | Silence | Diplomacy | Gain from talking |
+| --- | --- | --- | --- |
+| 0% | 58.4 | 59.2 | +1.3% |
+| 30% | 52.7 | 57.7 | +9.6% |
+| 70% | 47.2 | 55.9 | +18.5% |
+| 100% | 44.1 | 54.6 | +23.9% |
+
 - **With survival days as the payoff, holding back is each player's best reply.** A 2 × 2 test of the agreed rule against the worry rule (all four room setups) and a 0.1 °C search over constant temperatures (identical and needier rooms) both show that heating no more than needed is the best reply whatever the neighbor does. Both holding back is the only Nash equilibrium; mutual hoarding is not one. The game is therefore not a stag hunt.
-- **With outlasting the other as the payoff, hoarding becomes the best reply.** Both escalate, and both lose: in identical rooms, both at 22 °C survive about 43 days, against about 62 days at 12.1 °C. This is an arms race, close to a prisoner's dilemma.
+- **With outlasting the other as the payoff, hoarding becomes the best reply.** Both escalate, and both lose in days: in identical rooms, both at 22 °C survive about 43 days, against about 62 days at 12.1 °C. This is an arms race, but not a prisoner's dilemma in the strict sense. Measured by their own relative goal the players lose nothing, since every symmetric outcome scores zero; the loss shows only in absolute days. That gap between relative and absolute gains is what makes escalation look rational to each side (Powell, 1991).
 - **The losses in silence come from the worry rule.** Worry is an assumption about people built into the model, in the spirit of Jervis's spiral model of misperception. With no heat through the shared wall (k_s = 0), silence still costs 6 to 7 days, because uncertainty alone drives the worry.
 - **Unequal rooms create a common interest, not identical interests.** A needier room uses more of the shared supply, which is a real question of fairness. In the tested scenarios most of the loss comes from uncertainty and defensive overheating.
 - **Visible deviations keep cooperation cheap.** Fragile diplomacy costs about 0.8 days compared with perfect diplomacy (standard deviation 0.3 days over 500 runs). In the idealized model, a lasting deviation is visible as extra heat through the wall; in real buildings, a deviation shows that something changed, not why.
@@ -48,7 +57,7 @@ At 70% uncertainty (days each player survives, A / B):
 | What goes wrong | Misperception and uncertainty | Strategic escalation |
 | What helps | Information: talking, explaining, sharing facts | Commitment: binding agreements, mutual verification and a change of goal |
 
-Cheap talk carries credible information only when interests are close enough (Farrell and Rabin, 1996), so talking solves the first problem but not the second on its own. The shared wall plays three roles: it connects the players physically, it hides their intentions, and it is the channel through which deviations from an agreement can be seen.
+The two columns match the two main rationalist explanations for war in Fearon (1995): private information with incentives to misrepresent it, and the inability to commit credibly to a mutually preferable bargain. Cheap talk carries credible information only when interests are close enough (Farrell and Rabin, 1996), so talking solves the first problem but not the second on its own. The shared wall plays three roles: it connects the players physically, it hides their intentions, and it is the channel through which deviations from an agreement can be seen.
 
 ## The model
 
@@ -96,6 +105,7 @@ With uncertainty u between 0 and 1:
 4. 500 Monte Carlo runs of fragile diplomacy per room setup.
 5. Time steps of 0.02 to 0.0025 day change survival by less than 0.01 day; heater energy equals stored plus lost heat to about 1e-11.
 6. Sensitivity over 324 combinations of supply (2000 to 8000), wall transfer k_s (0 to 3), worry strength (6 to 24 °C) and uncertainty (30 to 100%): the order diplomacy, fragile diplomacy, silence held in all of them.
+7. Silence against diplomacy at 0, 30, 70 and 100% uncertainty in identical rooms, with the gain from talking.
 
 This is not a simulation that proves diplomacy always beats silence. It is a minimal dynamic model that shows how information, misperception and relative goals can change strategic behavior around a physically limited shared resource. The numbers are illustrative.
 
@@ -112,6 +122,8 @@ Open `index.html` in any modern browser. No build step or dependencies.
 - Jervis, R. (1976). *Perception and Misperception in International Politics*. Princeton University Press.
 - Jervis, R. (1978). Cooperation under the security dilemma. *World Politics* 30(2), 167–214. https://doi.org/10.2307/2009958
 - Farrell, J. and Rabin, M. (1996). Cheap talk. *Journal of Economic Perspectives* 10(3), 103–118. https://doi.org/10.1257/jep.10.3.103
+- Fearon, J. D. (1995). Rationalist explanations for war. *International Organization* 49(3), 379–414. https://doi.org/10.1017/S0020818300033324
+- Powell, R. (1991). Absolute and relative gains in international relations theory. *American Political Science Review* 85(4), 1303–1320. https://doi.org/10.2307/1963947
 - Ostrom, E. (1990). *Governing the Commons*. Cambridge University Press.
 - Incropera, F. P. et al. (2007). *Fundamentals of Heat and Mass Transfer*, 6th ed. Wiley.
 

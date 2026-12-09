@@ -48,3 +48,9 @@ for (const k in SCEN) for (const E of [2000, 4000, 8000]) for (const ks of [0, 1
   n++; if (!(d >= fr && fr > si)) bad++;
 }
 console.log(`   ${n} combinations, ${bad} exceptions`);
+
+console.log('7. Gain from talking against uncertainty, identical rooms (player A)');
+for (const u of [0, 0.3, 0.7, 1.0]) {
+  const si = run(SCEN.same, ['worry', 'worry'], { U: u }).S[0], d = run(SCEN.same, ['agree', 'agree'], { U: u }).S[0];
+  console.log(`   ${Math.round(u * 100)}%: silence ${f1(si)}, diplomacy ${f1(d)} days, gain ${f1((d / si - 1) * 100)}%`);
+}
